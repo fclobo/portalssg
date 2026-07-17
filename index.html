@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800;900&family=Mulish:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  .pf-app{
+    --pg:#eef2f8;--surf:#ffffff;--surf-2:#f7f9fc;--surf-hover:#ffffff;
+    --brd:#e6ebf3;--brd-2:#e3e9f2;--ink:#1f2b3e;--ink-soft:#7787a0;--head:#0f2b57;
+    --hdr:rgba(255,255,255,.9);--foot:#7787a0;
+    --chip-navy-bg:#eef2f8;--chip-navy-brd:#dbe4f2;--count-navy-ink:#163a72;
+    --chip-red-bg:#fff0f2;--chip-red-brd:#f6d5cd;--count-red-ink:#c8102e;
+    --panel-shadow:0 14px 38px rgba(15,43,87,.10);
+    --row-shadow-hover:0 12px 30px rgba(15,43,87,.14);--row-hover-brd:#163a72;
+    --toggle-bg:#eff3f9;--toggle-brd:#e3e9f2;--toggle-ink:#163a72;
+    background:var(--pg);color:var(--ink);min-height:100vh;transition:background .3s ease,color .3s ease;
+  }
+  .pf-app[data-theme="dark"]{
+    --pg:#0a1428;--surf:#111f3b;--surf-2:#0e1c37;--surf-hover:#16264a;
+    --brd:#233559;--brd-2:#1e3055;--ink:#e6edf8;--ink-soft:#8fa1c2;--head:#dfe8f7;
+    --hdr:rgba(11,23,48,.85);--foot:#8fa1c2;
+    --chip-navy-bg:#16264a;--chip-navy-brd:#2a3f68;--count-navy-ink:#8fb4ee;
+    --chip-red-bg:#3a1420;--chip-red-brd:#5e2130;--count-red-ink:#ff8fa0;
+    --panel-shadow:0 14px 38px rgba(0,0,0,.45);
+    --row-shadow-hover:0 12px 30px rgba(0,0,0,.5);--row-hover-brd:#4d6ea8;
+    --toggle-bg:#16264a;--toggle-brd:#2a3f68;--toggle-ink:#cfe0ff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#eef2f8;font-family:'Mulish',sans-serif}
+  a{color:var(--ink);text-decoration:none}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:34px 34px,34px 34px}}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .pf-card,.pf-row,.pf-hdr,.pf-toggle,.pf-pill{transition:background .3s ease,border-color .3s ease,color .3s ease,box-shadow .18s ease,transform .18s ease}
+  .pf-row:hover{transform:translateY(-2px);border-color:var(--row-hover-brd) !important;box-shadow:var(--row-shadow-hover) !important;background:var(--surf-hover) !important}
+  .pf-row:hover .pf-arrow{transform:translateX(4px);color:#c8102e}
+  .pf-arrow{transition:transform .18s ease,color .18s ease}
+  .pf-search:focus{outline:none;border-color:#c8102e !important;background:rgba(255,255,255,.16) !important}
+  .pf-toggle:hover{transform:translateY(-1px)}
+</style>
+</helmet>
+<div ref="{{ appRef }}" class="pf-app" data-theme="light">
+  <div style="position:fixed;top:0;left:0;right:0;height:3px;z-index:60;background:linear-gradient(90deg,#163a72,#c8102e)"></div>
+
+  <header class="pf-hdr" style="position:fixed;top:3px;left:0;right:0;height:60px;z-index:50;background:var(--hdr);backdrop-filter:blur(8px);border-bottom:1px solid var(--brd-2);display:flex;align-items:center;gap:14px;padding:0 24px">
+    <div style="background:#fff;border:1px solid #e6ebf3;border-radius:9px;padding:4px 8px;display:flex;align-items:center;box-shadow:0 1px 2px rgba(15,43,87,.05)">
+      <img src="assets/logo_mark.png" alt="SSG" style="height:30px;display:block">
+    </div>
+    <div style="line-height:1.15">
+      <div style="font-family:'Barlow',sans-serif;font-weight:800;font-size:14.5px;color:var(--head);letter-spacing:.2px">Portal de Solicitações</div>
+      <div style="font-size:11px;color:var(--ink-soft);font-weight:600;letter-spacing:.3px">Serviço à Saúde Global · uso interno</div>
+    </div>
+    <div style="flex:1"></div>
+    <div class="pf-pill" style="display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--ink-soft);background:var(--surf-2);border:1px solid var(--brd-2);border-radius:999px;padding:6px 13px">
+      <span style="width:7px;height:7px;border-radius:50%;background:#3aa06a;display:inline-block;animation:blink 1.6s ease-in-out infinite"></span>Sistemas online
+    </div>
+    <button ref="{{ toggleRef }}" onClick="{{ toggleTheme }}" class="pf-toggle" aria-label="Alternar tema" style="display:flex;align-items:center;gap:8px;font-family:'Barlow',sans-serif;font-weight:700;font-size:12.5px;letter-spacing:.3px;color:var(--toggle-ink);background:var(--toggle-bg);border:1px solid var(--toggle-brd);border-radius:999px;padding:8px 14px;cursor:pointer">
+      <span ref="{{ toggleIconRef }}" style="font-size:14px">☾</span><span ref="{{ toggleLabelRef }}">Escuro</span>
+    </button>
+  </header>
+
+  <main style="padding-top:63px">
+    <section style="position:relative;overflow:hidden;background:radial-gradient(1100px 520px at 80% -12%, #1f4d8b 0%, #163a72 44%, #0f2b57 100%);color:#fff;padding:70px 28px 132px">
+      <div style="position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:34px 34px,34px 34px;background-position:0 0,17px 17px;animation:gridDrift 6s linear infinite"></div>
+      <div style="position:absolute;top:-130px;right:-90px;width:360px;height:360px;border:1px solid rgba(255,255,255,.08);border-radius:50%"></div>
+      <div style="position:absolute;top:20px;right:120px;width:200px;height:200px;border:1px solid rgba(255,255,255,.05);border-radius:50%"></div>
+      <div style="position:relative;max-width:1080px;margin:0 auto">
+        <div style="display:inline-flex;align-items:center;gap:9px;font-family:'Barlow',sans-serif;font-weight:700;font-size:12px;letter-spacing:2.2px;color:#ff9aa8;text-transform:uppercase;margin-bottom:18px">
+          <span style="width:26px;height:2px;background:#c8102e;display:inline-block"></span>SSG · Central de formulários
+        </div>
+        <h1 style="font-family:'Barlow',sans-serif;font-weight:900;font-size:clamp(36px,5vw,60px);line-height:1;letter-spacing:-1.2px;margin:0 0 18px;max-width:760px">Portal de<br>Solicitações</h1>
+        <p style="font-size:18px;line-height:1.6;color:#cdd9ec;max-width:560px;margin:0 0 30px">Acesse rapidamente os formulários das áreas <strong style="color:#fff">Financeira</strong> e <strong style="color:#fff">Administrativa</strong>. Encontre a solicitação certa e envie em segundos.</p>
+        <div style="position:relative;max-width:520px">
+          <span style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-size:15px;color:#9fb4d6">⌕</span>
+          <input ref="{{ searchRef }}" onInput="{{ onSearch }}" class="pf-search" type="text" placeholder="Buscar solicitação…" style="width:100%;padding:14px 16px 14px 40px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;font-family:'Mulish',sans-serif;font-size:15px;font-weight:500;transition:border-color .18s ease,background .18s ease">
+        </div>
+      </div>
+    </section>
+
+    <div style="max-width:1080px;margin:-84px auto 0;padding:0 28px 90px;position:relative">
+      <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px">
+
+        <div data-panel class="pf-card" style="background:var(--surf);border:1px solid var(--brd);border-radius:18px;box-shadow:var(--panel-shadow);overflow:hidden">
+          <div style="height:4px;background:linear-gradient(90deg,#163a72,#2e5e92)"></div>
+          <div style="padding:24px 24px 22px">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+              <div style="width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#1f4d8b,#163a72);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(22,58,114,.28)">💰</div>
+              <div style="flex:1;min-width:0">
+                <h2 style="font-family:'Barlow',sans-serif;font-weight:800;font-size:20px;color:var(--head);margin:0;letter-spacing:-.2px">Financeiro</h2>
+                <div style="font-size:12.5px;color:var(--ink-soft);font-weight:600">Solicitações ao setor financeiro</div>
+              </div>
+              <span data-count style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--count-navy-ink);background:var(--chip-navy-bg);border:1px solid var(--chip-navy-brd);border-radius:999px;padding:5px 11px">5</span>
+            </div>
+            <div data-list style="display:flex;flex-direction:column;gap:10px">
+              <a data-item="solicitação de liberação" href="https://forms.gle/eja312gL7a8wdYY5A" target="_blank" rel="noopener" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#163a72;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Solicitação de Liberação</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="exclusão de guias" href="https://forms.gle/AFfgZ7MND3H6QGnq6" target="_blank" rel="noopener" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#163a72;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Exclusão de Guias</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 3" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#163a72;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 3</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 4" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#163a72;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 4</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 5" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#163a72;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 5</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+            </div>
+            <div data-empty style="display:none;padding:18px 4px;text-align:center;color:var(--ink-soft);font-size:13.5px;font-weight:600">Nenhuma solicitação encontrada.</div>
+          </div>
+        </div>
+
+        <div data-panel class="pf-card" style="background:var(--surf);border:1px solid var(--brd);border-radius:18px;box-shadow:var(--panel-shadow);overflow:hidden">
+          <div style="height:4px;background:linear-gradient(90deg,#c8102e,#e11534)"></div>
+          <div style="padding:24px 24px 22px">
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+              <div style="width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#e11534,#c8102e);color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(200,16,46,.28)">🛠️</div>
+              <div style="flex:1;min-width:0">
+                <h2 style="font-family:'Barlow',sans-serif;font-weight:800;font-size:20px;color:var(--head);margin:0;letter-spacing:-.2px">Administrativo</h2>
+                <div style="font-size:12.5px;color:var(--ink-soft);font-weight:600">Solicitações administrativas</div>
+              </div>
+              <span data-count style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:12px;color:var(--count-red-ink);background:var(--chip-red-bg);border:1px solid var(--chip-red-brd);border-radius:999px;padding:5px 11px">5</span>
+            </div>
+            <div data-list style="display:flex;flex-direction:column;gap:10px">
+              <a data-item="formulário 1" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#c8102e;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 1</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 2" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#c8102e;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 2</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 3" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#c8102e;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 3</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 4" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#c8102e;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 4</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+              <a data-item="formulário 5" href="#" class="pf-row" style="display:flex;align-items:center;gap:13px;padding:14px 16px;background:var(--surf-2);border:1px solid var(--brd);border-radius:12px;color:var(--ink)">
+                <span style="width:6px;height:26px;border-radius:3px;background:#c8102e;flex:none"></span>
+                <span style="flex:1;font-weight:600;font-size:15px">Formulário 5</span>
+                <span class="pf-arrow" style="color:var(--ink-soft);font-weight:800">→</span>
+              </a>
+            </div>
+            <div data-empty style="display:none;padding:18px 4px;text-align:center;color:var(--ink-soft);font-size:13.5px;font-weight:600">Nenhuma solicitação encontrada.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:44px;padding-top:26px;border-top:1px solid var(--brd-2);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:12px">
+          <img src="assets/logo_mark.png" alt="SSG" style="height:30px">
+          <div style="font-size:12.5px;color:var(--foot);line-height:1.45">Portal de Solicitações — Serviço à Saúde Global<br>Uso interno · dúvidas com o setor responsável.</div>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);font-weight:500">v1.0 · atualizado 2026</div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    // apply saved theme
+    let saved = 'light';
+    try { saved = localStorage.getItem('ssg-portal-theme') || 'light'; } catch (e) {}
+    this._applyTheme(saved);
+
+    // staggered reveal
+    const rows = [...document.querySelectorAll('.pf-row')];
+    const panels = [...document.querySelectorAll('[data-panel]')];
+    panels.forEach((p, i) => { p.style.animation = 'rise .55s cubic-bezier(.2,.7,.3,1) both'; p.style.animationDelay = (i * 90) + 'ms'; });
+    rows.forEach((r, i) => { r.style.animation = 'rise .5s cubic-bezier(.2,.7,.3,1) both'; r.style.animationDelay = (220 + i * 45) + 'ms'; });
+  }
+
+  _applyTheme(theme) {
+    const dark = theme === 'dark';
+    if (this.appRef) this.appRef.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (this.toggleIconRef) this.toggleIconRef.textContent = dark ? '☀' : '☾';
+    if (this.toggleLabelRef) this.toggleLabelRef.textContent = dark ? 'Claro' : 'Escuro';
+  }
+
+  renderVals() {
+    return {
+      searchRef: (el) => { this.searchRef = el; },
+      appRef: (el) => { this.appRef = el; },
+      toggleRef: (el) => { this.toggleRef = el; },
+      toggleIconRef: (el) => { this.toggleIconRef = el; },
+      toggleLabelRef: (el) => { this.toggleLabelRef = el; },
+      toggleTheme: () => {
+        const cur = this.appRef ? this.appRef.getAttribute('data-theme') : 'light';
+        const now = cur === 'dark' ? 'light' : 'dark';
+        this._applyTheme(now);
+        try { localStorage.setItem('ssg-portal-theme', now); } catch (e) {}
+      },
+      onSearch: (e) => {
+        const q = (e.target.value || '').toLowerCase().trim();
+        document.querySelectorAll('[data-panel]').forEach(panel => {
+          const items = [...panel.querySelectorAll('[data-item]')];
+          let shown = 0;
+          items.forEach(it => {
+            const match = !q || it.getAttribute('data-item').includes(q);
+            it.style.display = match ? 'flex' : 'none';
+            if (match) shown++;
+          });
+          const count = panel.querySelector('[data-count]');
+          if (count) count.textContent = shown;
+          const empty = panel.querySelector('[data-empty]');
+          if (empty) empty.style.display = shown ? 'none' : 'block';
+        });
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
